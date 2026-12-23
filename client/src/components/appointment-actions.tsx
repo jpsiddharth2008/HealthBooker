@@ -213,11 +213,12 @@ function ReviewDialog({
 }
 
 /** Says why a patient's upcoming visit has no Cancel or Reschedule button. */
-export const changesClosed = (a: AppointmentDto) =>
-  a.viewer === 'patient' && isActive(a) && !a.actions.canCancel;
+export const changesClosed = (a: AppointmentDto, now: number = Date.now()) =>
+  a.viewer === 'patient' && isActive(a) && !a.actions.canCancel && new Date(a.start).getTime() > now;
 
 export function CutoffNote({ appointment }: { appointment: AppointmentDto }) {
-  if (!changesClosed(appointment)) return null;
+  const now = useNow(30_000);
+  if (!changesClosed(appointment, now)) return null;
   return (
     <p className="text-sm text-muted">
       Changes close {CANCEL_CUTOFF_HOURS} hours before the visit, so it can’t be cancelled or moved now.
