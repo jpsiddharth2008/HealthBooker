@@ -29,6 +29,7 @@ import {
   REVIEW_TEXTS,
   SPECIALTIES,
   type SeedSpecialty,
+  VIDEO_REVIEW_TEXTS,
 } from './data';
 
 const HOUR = 3_600_000;
@@ -382,7 +383,11 @@ export async function resetDemoData(now = new Date()) {
         patient: patient._id,
         doctor: doctor._id,
         rating,
-        comment: pick(REVIEW_TEXTS[rating]),
+        comment: pick(
+          mode === 'video' && VIDEO_REVIEW_TEXTS[rating] && chance(0.5)
+            ? VIDEO_REVIEW_TEXTS[rating]
+            : REVIEW_TEXTS[rating],
+        ),
         seeded: true,
         createdAt: written,
         updatedAt: written,

@@ -309,7 +309,6 @@ export const REVIEW_TEXTS: Record<number, string[]> = {
     'My parents felt completely at ease. Follow-up advice was practical and easy to follow.',
     'Diagnosed the problem quickly and gave me a plan I could actually stick to.',
     'Clean clinic, friendly staff, and a doctor who really cares.',
-    'The video visit was smooth and just as helpful as going in person.',
     'Took time to answer every one of my questions. Highly recommend.',
     'Did not push unnecessary medicines. Honest advice that made sense.',
     'Great with my daughter, who is usually terrified of doctors.',
@@ -322,7 +321,6 @@ export const REVIEW_TEXTS: Record<number, string[]> = {
     'Polite and professional. I would have liked a few more minutes to talk.',
     'Booking was easy and the doctor was attentive.',
     'Symptoms improved in a week. Happy overall.',
-    'Friendly doctor. The video call had a short audio glitch at the start.',
   ],
   3: [
     'The advice was fine, but the visit felt a bit rushed.',
@@ -332,6 +330,12 @@ export const REVIEW_TEXTS: Record<number, string[]> = {
   ],
   2: ['Long wait and a very short consultation.', 'Did not feel my concern was fully heard.'],
   1: ['The appointment started very late and ended in five minutes.'],
+};
+
+/** Reviews that mention a video call. Only for appointments whose mode is 'video'. */
+export const VIDEO_REVIEW_TEXTS: Record<number, string[]> = {
+  5: ['The video visit was smooth and just as helpful as going in person.'],
+  4: ['Friendly doctor. The video call had a short audio glitch at the start.'],
 };
 
 export const CONTACT_MESSAGES: [string, string, string, string][] = [
